@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_looks
+Disallow: /_reveal
+Sitemap: https://ezy.fi/sitemap.xml

@@ -58,8 +58,9 @@
     const note = h("p", { class: "pl-note", hidden: true });
     const failed = (msg) => { note.textContent = msg; note.hidden = false; };
     if (ADDR) { onPass && onPass(); return () => {}; }
-    // static copy (ezy.fi on GitHub Pages, 2026-12-17): no Worker behind it to check the gate, and no mail for the name yet
-    { note.textContent = "No contact address for this name yet."; note.hidden = false; el.append(note); return () => {}; }
+    // static copy (ezy.fi on GitHub Pages, 2026-12-18): no Worker to check the gate and no mail on the name, so the
+    // contact is doms@unt1.com (unt1.com catch-all forward). Put together here so it isn't plain text in the files.
+    { ADDR = ["doms", "unt1.com"].join("@"); onPass && onPass(); return () => {}; }
     const src = GATE + (GATE.includes("?") ? "&" : "?") + "d=" + encodeURIComponent(DOMAIN) + "&theme=" + (dark ? "dark" : "light");
     const fr = h("iframe", { class: "pl-ts", src, title: "Human check", loading: "eager", scrolling: "no" });
     const origin = new URL(GATE, location.href).origin;
